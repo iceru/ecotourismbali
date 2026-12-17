@@ -10,7 +10,11 @@ import moment from 'moment';
 import { useEffect, useState } from 'react';
 import SelectInput from '@/Components/SelectInput';
 
-function AssessmentData({ categories, product_categories }) {
+function AssessmentData({
+  categories,
+  product_categories,
+  business_type = [],
+}) {
   const { t } = useTranslation();
   const [provinces, setProvinces] = useState();
   const [selectedProvince, setSelectedProvince] = useState();
@@ -37,6 +41,9 @@ function AssessmentData({ categories, product_categories }) {
     latitude: member?.latitude || '',
     longitude: member?.longitude || '',
   });
+  const selectedBusinessType = business_type.find(
+    type => String(type.id) === String(data.business_type_id)
+  );
 
   useEffect(() => {
     if (!member?.status?.includes('active')) {
@@ -173,7 +180,34 @@ function AssessmentData({ categories, product_categories }) {
                   <span className="text-red-600">{errors.category}</span>
                 )}
               </div>
-              {member?.business_type?.name === 'Supplier' && (
+              {member?.business_type_id == null && (
+                <div className="flex flex-col gap-3">
+                  <InputLabel
+                    htmlFor="business_type_id"
+                    value={t('form_label_business_type')}
+                  />
+                  <SelectInput
+                    id="business_type_id"
+                    name="business_type_id"
+                    options={business_type}
+                    labelData="name"
+                    valueData="id"
+                    placeholder="select_business_type"
+                    value={data.business_type_id}
+                    onChange={e => {
+                      setData('business_type_id', e.target.value);
+                    }}
+                    required
+                  />
+                  {errors.business_type_id && (
+                    <span className="text-red-600">
+                      {errors.business_type_id}
+                    </span>
+                  )}
+                </div>
+              )}
+              {(selectedBusinessType?.name ?? member?.business_type?.name) ===
+                'Supplier' && (
                 <div className="flex flex-col gap-3">
                   <InputLabel
                     htmlFor="product_category"
