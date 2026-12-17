@@ -1,0 +1,1 @@
+import{a as s,j as t,d as n}from"./app-39102ac9.js";import{F as m,q as c}from"./index-018a58f6.js";import{u as i}from"./useTranslation-d40e5ae5.js";function u({link:a,title:e,className:o}){const{t:r}=i();return s("div",{children:t(n,{href:a,className:`mb-6 flex items-center ${o}`,children:[s(m,{icon:c,className:"mr-2"}),r(e)]})})}export{u as default};
