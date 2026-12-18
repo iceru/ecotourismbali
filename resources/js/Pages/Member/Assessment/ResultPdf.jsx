@@ -217,17 +217,6 @@ export default function ResultPdf({ scores, member, session }) {
               </Text>
             </View>
           </View>
-          <View style={style?.info}>
-            <Text style={style?.textInfo}>{t('finish_assessment_text')}</Text>
-          </View>
-          <Text style={style?.climate}>
-            Members who have completed the self-assessment on the Eco Tourism
-            Bali platform are eligible to apply for the Climate Friendly Travel
-            Commitment. Please click this link:
-            <Link src="https://climatefriendly.travel/resources/Registration/index.php">
-              https://climatefriendly.travel/resources/Registration/index.php
-            </Link>
-          </Text>
           <View>
             <Text style={style?.business}>{member?.business_name}</Text>
           </View>

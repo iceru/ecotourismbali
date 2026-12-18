@@ -42,9 +42,6 @@ function AssessmentResult({ session, member, scores, totalMaxPoints }) {
           <div className="text-3xl font-bold text-primary mb-4">
             {t('congrats')}
           </div>
-          <p className="lg:w-2/3 text-start lg:text-center mx-auto py-4 px-6 rounded-lg mb-4 bg-lightPrimary text-primary">
-            {t('finish_assessment_text')}
-          </p>
           <p className="lg:w-2/3 mx-auto mb-2 text-primary text-lg font-bold">
             {t('obtain_score')}
           </p>
